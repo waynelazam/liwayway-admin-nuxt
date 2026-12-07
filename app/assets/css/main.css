@@ -1,0 +1,73 @@
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/sora";
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "./palettes.css";
+
+/*
+ * Liwayway Admin — design tokens on top of Nuxt UI
+ * "liwayway" is Filipino for dawn; the signature is a soft sunburst in the accent color.
+ *
+ * Accent: app.config.ts → ui.colors.primary (azure | teal | forest | plum | berry | slate), switched at runtime.
+ * Mode: Nuxt UI color mode (.dark on <html>).
+ */
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --ui-radius: 0.5rem;
+  /* Darker status shades in light mode so status text passes 4.5:1 on white (Nuxt UI defaults to 500) */
+  --ui-success: var(--ui-color-success-700);
+  --ui-warning: var(--ui-color-warning-700);
+  --ui-error: var(--ui-color-error-600);
+  --ui-info: var(--ui-color-info-600);
+  /* Status tones used by app components (Nuxt UI's success/warning stay for its own components) */
+  --app-success: var(--ui-color-success-600);
+  --app-success-soft: color-mix(in oklab, var(--ui-color-success-500) 12%, var(--ui-bg));
+  --app-warning: var(--ui-color-warning-700);
+  --app-warning-soft: color-mix(in oklab, var(--ui-color-warning-400) 18%, var(--ui-bg));
+  --app-danger-soft: color-mix(in oklab, var(--ui-color-error-500) 11%, var(--ui-bg));
+  /* Always-dark brand surface, tinted toward the accent */
+  --app-dusk: color-mix(in oklab, var(--ui-color-primary-900) 70%, black);
+}
+.dark {
+  /* Light status shades read best on dark surfaces */
+  --ui-success: var(--ui-color-success-400);
+  --ui-warning: var(--ui-color-warning-400);
+  --ui-error: var(--ui-color-error-400);
+  --ui-info: var(--ui-color-info-400);
+  /* Softer dark: lift the page off pure near-black and keep text off pure white */
+  --ui-bg: var(--ui-color-neutral-900);
+  --ui-bg-muted: color-mix(in oklab, var(--ui-color-neutral-800) 70%, var(--ui-color-neutral-900));
+  --ui-bg-elevated: var(--ui-color-neutral-800);
+  --ui-text: var(--ui-color-neutral-300);
+  --ui-text-highlighted: var(--ui-color-neutral-100);
+  --app-success: var(--ui-color-success-400);
+  --app-success-soft: color-mix(in oklab, var(--ui-color-success-400) 16%, var(--ui-bg));
+  --app-warning: var(--ui-color-warning-300);
+  --app-warning-soft: color-mix(in oklab, var(--ui-color-warning-400) 16%, var(--ui-bg));
+  --app-danger-soft: color-mix(in oklab, var(--ui-color-error-400) 16%, var(--ui-bg));
+  --app-dusk: color-mix(in oklab, var(--ui-color-primary-950) 75%, black);
+}
+
+body { font-feature-settings: "ss01"; }
+.font-display { letter-spacing: -0.02em; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* The signature: a sunburst of soft rays from a point, in the accent color */
+.sunburst {
+  background:
+    radial-gradient(circle at var(--sun-x, 85%) var(--sun-y, 110%), color-mix(in oklab, var(--ui-color-primary-300) 55%, transparent) 0 9%, color-mix(in oklab, var(--ui-color-primary-400) 18%, transparent) 9.5%, transparent 40%),
+    repeating-conic-gradient(from 0deg at var(--sun-x, 85%) var(--sun-y, 110%),
+      color-mix(in oklab, var(--ui-color-primary-300) 11%, transparent) 0deg 5deg, transparent 5deg 15deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+html.theme-transition, html.theme-transition * {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, fill 200ms ease !important;
+}
